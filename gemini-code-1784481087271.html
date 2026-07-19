@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل مواصفات شركات السيارات</title>
+    <style>
+        /* إعادة تعيين وتنسيقات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* رأس الموقع (Header) */
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* الحاوية الرئيسية (Main Container) */
+        main {
+            flex: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* قسم التحكم والاختيار */
+        .control-group {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control-group label {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #1e293b;
+        }
+
+        .control-group select {
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .control-group select:focus {
+            border-color: #3b82f6;
+        }
+
+        /* بطاقة عرض المواصفات */
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 25px;
+            display: none; /* مخفية افتراضياً حتى يختار المستخدم */
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .card-header {
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-header h2 {
+            color: #1e293b;
+            font-size: 1.5rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .spec-item {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            border-right: 4px solid #3b82f6;
+        }
+
+        .spec-item span {
+            display: block;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .spec-item p {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 1.05rem;
+        }
+
+        /* تذييل الموقع (Footer) */
+        footer {
+            background: #1e293b;
+            color: #94a3b8;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.85rem;
+            margin-top: auto;
+            border-top: 1px solid #334155;
+        }
+
+        /* أنيميشن بسيط عند العرض */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- رأس الموقع -->
+    <header>
+        <h1>المستشار الذكي لمواصفات السيارات</h1>
+        <p>اختر الشركة المصنعة واستعرض الهوية والمواصفات العامة فوراً</p>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <!-- قائمة الاختيار -->
+        <div class="control-group">
+            <label for="carBrand">اختر شركة السيارة:</label>
+            <select id="carBrand" onchange="showSpecs()">
+                <option value="" disabled selected>-- اختر من القائمة --</option>
+                <option value="toyota">تويوتا (Toyota)</option>
+                <option value="mercedes">مرسيدس بنز (Mercedes-Benz)</option>
+                <option value="tesla">تيسلا (Tesla)</option>
+                <option value="bmw">بي إم دبليو (BMW)</option>
+            </select>
+        </div>
+
+        <!-- بطاقة عرض البيانات ديناميكياً -->
+        <div id="specsCard" class="card">
+            <div class="card-header">
+                <h2 id="brandName">اسم الشركة</h2>
+            </div>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <span>بلد المنشأ</span>
+                    <p id="origin">-</p>
+                </div>
+                <div class="spec-item">
+                    <span>سنة التأسيس</span>
+                    <p id="founded">-</p>
+                </div>
+                <div class="spec-item">
+                    <span>أبرز ميزة تكنولوجية</span>
+                    <p id="mainFeature">-</p>
+                </div>
+                <div class="spec-item">
+                    <span>الفئة المستهدفة الأساسية</span>
+                    <p id="targetAudience">-</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- تذييل الموقع -->
+    <footer>
+        <p>&copy; 2026 جميع الحقوق محفوظة لـ دليل مواصفات السيارات الذكي</p>
+    </footer>
+
+    <!-- المنطق البرمجي (JavaScript) -->
+    <script>
+        // قاعدة بيانات محلية تحاكي استدعاء الـ API لشركات السيارات
+        const carData = {
+            toyota: {
+                name: "تويوتا (Toyota)",
+                origin: "اليابان",
+                founded: "1937",
+                feature: "أنظمة الهجين (Hybrid) والاعتمادية العالية",
+                audience: "العائلات، والأفراد الباحثين عن العملانية والاقتصاد"
+            },
+            mercedes: {
+                name: "مرسيدس بنز (Mercedes-Benz)",
+                origin: "ألمانيا",
+                founded: "1926",
+                feature: "الفخامة المطلقة، أنظمة الأمان المتطورة MBUX",
+                audience: "رجال الأعمال، ومحبي الفخامة والأداء الرفيع"
+            },
+            tesla: {
+                name: "تيسلا (Tesla)",
+                origin: "الولايات المتحدة الأمريكية",
+                founded: "2003",
+                feature: "القيادة الذاتية الكاملة والبطاريات الكهربائية طويلة المدى",
+                audience: "عشاق التكنولوجيا، والمهتمين بالاستدامة والبيئة"
+            },
+            bmw: {
+                name: "بي إم دبليو (BMW)",
+                origin: "ألمانيا",
+                founded: "1916",
+                feature: "هندسة الدفع الخلفي والتحكم الرياضي الديناميكي",
+                audience: "محبي القيادة الرياضية الحماسية والأداء القوي"
+            }
+        };
+
+        // الدالة المسؤولة عن تحديث الواجهة بناءً على اختيار المستخدم
+        function showSpecs() {
+            const selectElement = document.getElementById("carBrand");
+            const selectedValue = selectElement.value;
+            const card = document.getElementById("specsCard");
+
+            if (selectedValue && carData[selectedValue]) {
+                const data = carData[selectedValue];
+
+                // ربط البيانات بالعناصر في الصفحة
+                document.getElementById("brandName").textContent = data.name;
+                document.getElementById("origin").textContent = data.origin;
+                document.getElementById("founded").textContent = data.founded;
+                document.getElementById("mainFeature").textContent = data.feature;
+                document.getElementById("targetAudience").textContent = data.audience;
+
+                // إظهار البطاقة بتأثير حركة سلس
+                card.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
